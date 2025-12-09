@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coming Soon</title>
+  <meta name="description" content="We're launching soon — sign up for updates." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#0a0a0a; /* deep navy */
+      --bg2:#290808; /* darker */
+      --accent1:#7c5cff; /* purple */
+      --accent2:#e00000; /* aqua */
+      --glass: rgba(151, 14, 14, 0.06);
+      --muted: rgba(255,255,255,0.7);
+      --card-bg: rgba(113, 3, 3, 0.03);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(120deg,var(--bg1), var(--bg2));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:4vmin;
+    }
+
+    /* animated gradient overlay */
+    .gradient-animate{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
+      background: radial-gradient(600px 600px at 10% 10%, rgba(124,92,255,0.12), transparent 8%),
+                  radial-gradient(400px 400px at 90% 80%, rgba(224, 0, 0, 0.08), transparent 10%);
+      animation: floatBG 12s linear infinite;
+      mix-blend-mode:screen;
+    }
+    @keyframes floatBG{
+      0%{transform:translateY(0) rotate(0)}
+      50%{transform:translateY(-8%) rotate(2deg)}
+      100%{transform:translateY(0) rotate(0)}
+    }
+
+    /* subtle star-like particles using pseudo elements */
+    .stars{position:fixed;inset:0;z-index:0;opacity:0.12}
+    .stars:before, .stars:after{
+      content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px, transparent 1px);
+      background-size: 60px 60px;
+      mix-blend-mode:overlay;
+      filter:blur(0.3px);
+    }
+    .stars:after{background-size:100px 100px;opacity:0.6;transform:translateY(20%)}
+
+    /* main wrapper */
+    .wrap{position:relative;z-index:2;display:flex;gap:2.5rem;align-items:center;max-width:1100px;width:100%;}
+
+    /* left card */
+    .card{
+      flex:1;min-width:320px;background:linear-gradient(180deg, rgba(199, 7, 7, 0.02), rgba(255,255,255,0.01));
+      border-radius:20px;padding:36px;box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter:blur(6px);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    header.brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;display:inline-grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 6px 18px rgba(12,8,38,0.6);}
+    .logo svg{width:36px;height:36px;display:block;filter:drop-shadow(0 4px 12px rgba(124,92,255,0.16))}
+    .brand h1{margin:0;font-family:Rubik, Inter;font-weight:600;font-size:1.15rem;color:#c81515}
+    .brand p{margin:0;color:var(--muted);font-size:0.85rem}
+
+    h2.title{font-family:Rubik;margin:22px 0 6px;font-size:2rem;line-height:1.02;color:#cf1515}
+    p.lead{color:rgba(255,255,255,0.8);margin:0 0 22px}
+
+    /* countdown */
+    .countdown{display:flex;gap:10px;align-items:stretch;margin-bottom:20px}
+    .countdown .box{flex:1;background:var(--card-bg);padding:14px;border-radius:12px;text-align:center}
+    .countdown .num{font-weight:800;font-size:1.5rem;color:#ea1d1d}
+    .countdown .label{font-size:0.75rem;color:var(--muted);margin-top:6px}
+
+    /* subscription */
+    form.subscribe{display:flex;gap:10px;align-items:center}
+    form .input-wrap{flex:1;position:relative}
+    input[type=email]{width:100%;padding:12px 14px;border-radius:12px;border:none;background:#ea1d1d;color:#ed0b0b;font-size:0.95rem}
+    input[type=email]::placeholder{color:rgba(255,255,255,0.45)}
+    button.cta{padding:12px 18px;border-radius:12px;border:none;background:red;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(199, 50, 24, 0.6);transition:transform .18s ease}
+    button.cta:active{transform:translateY(1px)}
+
+    .note{font-size:0.85rem;color:var(--muted);margin-top:12px}
+
+    /* right side hero */
+    .hero{width:420px;max-width:42vw;min-width:260px;padding:28px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 12px 40px rgba(5,8,20,0.6);border:1px solid rgba(255,255,255,0.04);}
+    .hero .mock{height:260px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(124,92,255,0.12), rgba(0,224,184,0.06));position:relative;overflow:hidden}
+    .mock .swoosh{position:absolute;inset:auto -30% -40% auto;width:240%;height:240%;transform:rotate(-15deg);background:conic-gradient(from 70deg, rgba(124,92,255,0.08), rgba(0,224,184,0.06));filter:blur(36px);opacity:0.9}
+    .mock .center{position:relative;z-index:2;color:#fff;text-align:center;padding:24px}
+    .mock h3{margin:0 0 8px;font-family:Rubik}
+    .mock p{margin:0;color:var(--muted)}
+
+    /* footer socials */
+    .socials{display:flex;gap:10px;margin-top:18px}
+    .socials a{display:inline-grid;place-items:center;width:44px;height:38px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);text-decoration:none}
+
+    /* tiny animation for attention */
+    .pulse{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(124,92,255,0.14), rgba(100, 20, 20, 0.08));font-weight:600}
+    .pulse{animation:beat 2s infinite}
+    @keyframes beat{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)} }
+
+    /* responsiveness */
+    @media (max-width:880px){
+      .wrap{flex-direction:column-reverse;align-items:stretch}
+      .hero{width:100%}
+    }
+    img{
+      height: 60px;
+      width: 65px;
+      border-radius: 7px;
+    }
+
+    /* small accessibility focus states */
+    a:focus,button:focus,input:focus{outline:3px solid rgba(124,92,255,0.18);outline-offset:3px}
+
+    /* success toast */
+    .toast{position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#081029;padding:12px 16px;border-radius:10px;font-weight:600;box-shadow:0 8px 28px rgba(12,8,38,0.5);display:none;z-index:20}
+
+  </style>
+</head>
+<body>
+
+  <div class="gradient-animate" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="wrap" role="main" aria-labelledby="coming-title">
+
+    <section class="card" aria-labelledby="brand-title">
+      <header class="brand">
+        <div class="logo" aria-hidden="true">
+          <img src="WhatsApp Image 2025-12-08 at 12.46.42.jpeg" alt="Image">
+          <!-- simple monogram -->
+         
+        
+            </header>
+
+      <h2 id="coming-title" class="title">We’re launching soon</h2>
+      <p class="lead">YG.co Aesthetic product experience is on the way Join our early access list to get exclusive updates and perks.COMING SOON YG.co</p>
+
+      <div class="countdown" role="timer" aria-live="polite">
+        <div class="box">
+          <div class="num" id="days">00</div>
+          <div class="label">Days</div>
+        </div>
+        <div class="box">
+          <div class="num" id="hours">00</div>
+          <div class="label">Hours</div>
+        </div>
+        <div class="box">
+          <div class="num" id="minutes">00</div>
+          <div class="label">Minutes</div>
+        </div>
+        <div class="box">
+          <div class="num" id="seconds">00</div>
+          <div class="label">Seconds</div>
+        </div>
+      </div>
+
+      <form class="subscribe" id="subscribe-form" novalidate>
+        <label for="email" class="sr-only">Email address</label>
+        <div class="input-wrap">
+          <input id="email" name="email" type="email" placeholder="Enter your email" required aria-required="true" />
+        </div>
+        <button class="cta" type="submit">Notify me</button>
+      </form>
+      <p class="note">By subscribing you agree to receive occasional emails. No spam — ever. <span class="pulse" aria-hidden="true">Early access</span></p>
+
+     
+    </section>
+
+    
+  <div class="toast" id="toast" role="status" aria-live="polite">Thanks — you’re on the list!</div>
+
+  <script>
+    // ---------- CONFIG ----------
+    // Set your launch date here (ISO format). Default: Jan 15, 2026 00:00 UTC
+    const LAUNCH_DATE = new Date('2026-06-29T00:00:00Z');
+
+    // ---------- COUNTDOWN ----------
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    function pad(n){return String(n).padStart(2,'0')}
+
+    function updateCountdown(){
+      const now = new Date();
+      let diff = Math.max(0, LAUNCH_DATE - now);
+      const days = Math.floor(diff / (1000*60*60*24));
+      diff -= days*(1000*60*60*24);
+      const hours = Math.floor(diff / (1000*60*60));
+      diff -= hours*(1000*60*60);
+      const minutes = Math.floor(diff / (1000*60));
+      diff -= minutes*(1000*60);
+      const seconds = Math.floor(diff / 1000);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+
+      if(days===0 && hours===0 && minutes===0 && seconds===0){
+        // launch reached — simple celebration
+        document.querySelector('.title').textContent = 'We have launched!';
+        clearInterval(countdownInterval);
+      }
+    }
+    updateCountdown();
+    const countdownInterval = setInterval(updateCountdown, 1000);
+
+    // ---------- SUBSCRIBE FORM (client-only) ----------
+    const form = document.getElementById('subscribe-form');
+    const emailInput = document.getElementById('email');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg){
+      toast.textContent = msg; toast.style.display = 'block';
+      setTimeout(()=>{toast.style.display='none'},3500);
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if(!email || !/^\S+@\S+\.\S+$/.test(email)){
+        emailInput.focus();
+        emailInput.setAttribute('aria-invalid','true');
+        showToast('Please enter a valid email');
+        return;
+      }
+      emailInput.removeAttribute('aria-invalid');
+
+      // simulate successful subscribe (swap with real API)
+      // You can replace this block with fetch('/api/subscribe',{method:'POST',body:JSON.stringify({email})})
+      showToast('Thanks — you\'re on the list!');
+      form.reset();
+    });
+
+    // ---------- SIMPLE PARTICLE CANVAS (subtle) ----------
+    (function(){
+      const canvas = document.createElement('canvas');
+      canvas.style.position='fixed';canvas.style.inset='0';canvas.style.zIndex=0;canvas.style.pointerEvents='none';
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      let w,h,particles=[];
+      function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+      addEventListener('resize',resize);resize();
+
+      function rand(min,max){return Math.random()*(max-min)+min}
+      function create(){
+        const p={x:rand(0,w),y:rand(0,h),r:rand(0.6,2.2),vx:rand(-0.2,0.2),vy:rand(-0.05,0.05),alpha:rand(0.02,0.18)};
+        particles.push(p);
+      }
+      for(let i=0;i<120;i++)create();
+
+      function draw(){
+        ctx.clearRect(0,0,w,h);
+        for(const p of particles){
+          p.x+=p.vx;p.y+=p.vy;
+          if(p.x<0) p.x=w; if(p.x>w) p.x=0;
+          if(p.y<0) p.y=h; if(p.y>h) p.y=0;
+          ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+          ctx.fillStyle = 'rgba(255,255,255,'+p.alpha+')';
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // tiny accessibility helper to hide sr-only label
+    (function(){
+      const style = document.createElement('style');
+      style.textContent = '.sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}';
+      document.head.appendChild(style);
+    })();
+
+  </script>
+</body>
+</html>
